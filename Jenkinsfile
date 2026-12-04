@@ -140,7 +140,7 @@ EOL
                 '''
             }
         }
-
+    }
     post {
         always {
             script {
