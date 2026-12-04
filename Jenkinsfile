@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     parameters {
-        string(name: 'REPO_URL', defaultValue: 'https://github.com/junior230505-cyber/cicd-demo-app.git', description: 'URL репозитория')
+        string(name: 'REPO_URL', defaultValue: 'https://github.com/junior230505-cyber/Fork.git', description: 'URL репозитория')
         string(name: 'GIT_BRANCH', defaultValue: 'master', description: 'Ветка')
         booleanParam(name: 'RUN_TESTS', defaultValue: true, description: 'Запускать тесты')
         booleanParam(name: 'DEPLOY', defaultValue: false, description: 'Выполнять деплой')
