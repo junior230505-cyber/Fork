@@ -18,13 +18,9 @@ pipeline {
         stage('Checkout') {
             steps {
                 script {
-                    def scmVars = checkout([
-                        $class: 'GitSCM',
-                        branches: [[name: "*/${params.GIT_BRANCH}"]],
-                        userRemoteConfigs: [[url: params.REPO_URL]]
-                    ])
-                    env.GIT_COMMIT_SHA = scmVars.GIT_COMMIT
-                    env.SHORT_SHA = scmVars.GIT_COMMIT.take(7)
+                    // Получаем SHA надёжным способом
+                    env.GIT_COMMIT_SHA = sh(script: 'git rev-parse HEAD', returnStdout: true).trim()
+                    env.SHORT_SHA = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
                     env.GIT_BRANCH_NAME = params.GIT_BRANCH
                 }
                 sh '''
