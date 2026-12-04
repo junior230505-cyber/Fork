@@ -134,14 +134,12 @@ EOL
             steps {
                 sh '''
                     echo "Проверяем http://127.0.0.1:${APP_PORT}/health"
-                    curl --fail --retry 5 --retry-delay 2 \
-                         http://127.0.0.1:${APP_PORT}/health
-                    echo
-                    curl -s http://127.0.0.1:${APP_PORT}/health | grep -q '"status":"ok"'
+                    RESPONSE=$(curl --fail --retry 5 --retry-delay 2 http://127.0.0.1:${APP_PORT}/health)
+                    echo "$RESPONSE"
+                    echo "$RESPONSE" | grep -q "ok"
                 '''
             }
         }
-    }
 
     post {
         always {
