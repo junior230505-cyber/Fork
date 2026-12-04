@@ -7,7 +7,7 @@ class TestHttpLogic(unittest.TestCase):
         qs = parse_qs("a=2&b=3")
         a = float(qs["a"][0])
         b = float(qs["b"][0])
-        self.assertEqual(a + b, 5)
+        self.assertEqual(a + b, 42)
 
     def test_invalid_params(self):
         qs = parse_qs("a=abc&b=3")
