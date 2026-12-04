@@ -62,13 +62,12 @@ pipeline {
             }
         }
 
-        stage('Lint') {
+       stage('Lint') {
             steps {
                 sh '''
                     python3 -m venv .venv
-                    . .venv/bin/activate
-                    pip install -r requirements.txt flake8
-                    flake8 src tests
+                    .venv/bin/pip install -r requirements.txt flake8
+                    .venv/bin/flake8 src tests
                 '''
             }
         }
@@ -80,10 +79,9 @@ pipeline {
             steps {
                 sh '''
                     python3 -m venv .venv
-                    . .venv/bin/activate
-                    pip install -r requirements.txt coverage
-                    coverage run -m unittest discover -s tests -v
-                    coverage xml -o coverage.xml
+                    .venv/bin/pip install -r requirements.txt coverage
+                    .venv/bin/coverage run -m unittest discover -s tests -v
+                    .venv/bin/coverage xml -o coverage.xml
                 '''
             }
             post {
